@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK21'
+        jdk 'JDK17'
         maven 'Maven3'
     }
 
@@ -11,7 +11,7 @@ pipeline {
         choice(
             name: 'RUN_STAGE',
             choices: ['SONAR', 'DOCKER'],
-            description: 'Select which integration to execute'
+            description: 'Select SONAR first, then DOCKER'
         )
     }
 
@@ -92,7 +92,7 @@ pipeline {
 
     post {
         success {
-            echo 'Selected pipeline stages completed successfully!'
+            echo 'Selected pipeline completed successfully!'
         }
         failure {
             echo 'Pipeline failed. Check Console Output.'
